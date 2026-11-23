@@ -477,6 +477,37 @@ function calculateTimeToFullInventory(
 }
 
 /**
+ * Helps in a period (awake or asleep), split by tap.
+ */
+type TapPlan =
+	| {
+			/** No help in this period */
+			type: "none";
+	  }
+	| {
+			/** All helps are sneaky snacking */
+			type: "snacking";
+			helpCount: number;
+	  }
+	| {
+			/** All helps are collected immediately */
+			type: "alwaysTap";
+			helpCount: number;
+			/** Whether skill is counted */
+			countSkill: boolean;
+	  }
+	| {
+			/** Tap periodically and simulate inventory for each tap */
+			type: "periodicTap";
+			/** Help count for each tap */
+			helpCounts: number[];
+			/** Whether skill is not counted */
+			sneakySnacking: boolean;
+			/** Whether to store skill probability after wakeup */
+			countWakeupSkillCount: boolean;
+	  };
+
+/**
  * Calculate awake help count.
  * @param ret HelpCountResult object.
  * @param param The strength parameters, including team settings.
@@ -497,7 +528,11 @@ function calculateAwakeHelpCount(
 ) {
 	// Specified help count
 	if (param.period < 0) {
-		addAlwaysTapHelps(ret, -param.period, false);
+		applyTapPlan(
+			ret,
+			{ type: "alwaysTap", helpCount: -param.period, countSkill: false },
+			simulation,
+		);
 		return;
 	}
 
@@ -516,21 +551,39 @@ function calculateAwakeHelpCount(
 
 	// NoTap: Sneaky snacking
 	if (param.tapFrequencyAwake === NoTap) {
-		ret.total.all = ret.total.sneakySnacking = helpCounts[0];
-		ret.berryHelpCount = helpCounts[0];
-		ret.berryCount = ret.berryHelpCount * ret.berryCountPerSneakySnacking;
-		ret.berrySneakySnackingCount = helpCounts[0];
+		applyTapPlan(
+			ret,
+			{ type: "snacking", helpCount: helpCounts[0] },
+			simulation,
+		);
 		return;
 	}
 
 	// AlwaysTap or Whistle: Always tap simulation
 	if (param.tapFrequencyAwake === AlwaysTap || isWhistle) {
-		addAlwaysTapHelps(ret, helpCounts[0], !isWhistle);
+		applyTapPlan(
+			ret,
+			{
+				type: "alwaysTap",
+				helpCount: helpCounts[0],
+				countSkill: !isWhistle,
+			},
+			simulation,
+		);
 		return;
 	}
 
 	// Tap frequency simulation
-	applyPeriodicTap(ret, helpCounts, false, false, simulation);
+	applyTapPlan(
+		ret,
+		{
+			type: "periodicTap",
+			helpCounts,
+			sneakySnacking: false,
+			countWakeupSkillCount: false,
+		},
+		simulation,
+	);
 }
 
 /**
@@ -577,17 +630,25 @@ function calculateAsleepHelpCount(
 
 	// Always sneaky snacking simulation
 	if (param.tapFrequencyAwake === NoTap) {
-		ret.total.all += asleepHelpCounts[0];
-		ret.total.sneakySnacking += asleepHelpCounts[0];
-		ret.berryHelpCount += asleepHelpCounts[0];
-		ret.berryCount = ret.berryHelpCount * ret.berryCountPerSneakySnacking;
-		ret.berrySneakySnackingCount = ret.berryHelpCount;
+		applyTapPlan(
+			ret,
+			{ type: "snacking", helpCount: asleepHelpCounts[0] },
+			simulation,
+		);
 		return;
 	}
 
 	// Always tap simulation
 	if (param.tapFrequencyAsleep === AlwaysTap) {
-		addAlwaysTapHelps(ret, asleepHelpCounts[0], true);
+		applyTapPlan(
+			ret,
+			{
+				type: "alwaysTap",
+				helpCount: asleepHelpCounts[0],
+				countSkill: true,
+			},
+			simulation,
+		);
 		return;
 	}
 
@@ -596,13 +657,52 @@ function calculateAsleepHelpCount(
 		param.tapFrequencyAwake === NoTap && param.tapFrequencyAsleep === NoTap;
 	const countWakeupSkillCount =
 		param.tapFrequencyAwake !== NoTap && param.tapFrequencyAsleep === NoTap;
-	applyPeriodicTap(
+	applyTapPlan(
 		ret,
-		asleepHelpCounts,
-		sneakySnacking,
-		countWakeupSkillCount,
+		{
+			type: "periodicTap",
+			helpCounts: asleepHelpCounts,
+			sneakySnacking,
+			countWakeupSkillCount,
+		},
 		simulation,
 	);
+}
+
+/**
+ * Add helps in the tap plan to the HelpCountResult.
+ * @param ret HelpCountResult object.
+ * @param tapPlan Tap plan.
+ * @param simulation HelpCountSimulation object.
+ */
+function applyTapPlan(
+	ret: HelpCountResult,
+	tapPlan: TapPlan,
+	simulation: HelpCountSimulation,
+) {
+	switch (tapPlan.type) {
+		case "none":
+			return;
+		case "snacking":
+			ret.total.all += tapPlan.helpCount;
+			ret.total.sneakySnacking += tapPlan.helpCount;
+			ret.berryHelpCount += tapPlan.helpCount;
+			ret.berryCount = ret.berryHelpCount * ret.berryCountPerSneakySnacking;
+			ret.berrySneakySnackingCount = ret.berryHelpCount;
+			return;
+		case "alwaysTap":
+			addAlwaysTapHelps(ret, tapPlan.helpCount, tapPlan.countSkill);
+			return;
+		case "periodicTap":
+			applyPeriodicTap(
+				ret,
+				tapPlan.helpCounts,
+				tapPlan.sneakySnacking,
+				tapPlan.countWakeupSkillCount,
+				simulation,
+			);
+			return;
+	}
 }
 
 /**
