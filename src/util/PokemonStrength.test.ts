@@ -4,6 +4,7 @@ import { MainSkillNames } from "./MainSkill";
 import Nature from "./Nature";
 import PokemonIv from "./PokemonIv";
 import PokemonStrength, {
+	calculateBerryBurstStrength,
 	createStrengthParameter,
 	expertFavoriteBerryBonus,
 	getAverageIngredientDrawStrength,
@@ -1418,6 +1419,44 @@ describe("PokemonStrength", () => {
 			).calculate();
 			expect(normal.berryTotalStrength).toBeGreaterThan(0);
 			expect(zone.berryTotalStrength).toBe(normal.berryTotalStrength);
+		});
+
+		test("Berry Burst includes berry zone for psychic members only", () => {
+			const iv = new PokemonIv({ pokemonName: "Natu", level: 25 });
+			const team = {
+				species: 2,
+				members: [
+					{ type: "psychic" as const, level: 25 },
+					{ type: "fire" as const, level: 25 },
+					{ type: "steel" as const, level: 25 },
+					{ type: "psychic" as const, level: 25 },
+				],
+			};
+			const normal = calculateBerryBurstStrength(
+				iv,
+				team,
+				createParam({ fieldBonus: 0 }),
+				1,
+				1,
+				"Berry Burst",
+			);
+			const zone = calculateBerryBurstStrength(
+				iv,
+				team,
+				createParam({ fieldBonus: 0, berryZone: { psychic: 24 } }),
+				1,
+				1,
+				"Berry Burst",
+			);
+			const isPsychic = [true, true, false, false, true];
+			for (let i = 0; i < 5; i++) {
+				expect(zone.members[i].perBerry).toBe(
+					isPsychic[i]
+						? normal.members[i].perBerry * 1.24
+						: normal.members[i].perBerry,
+				);
+			}
+			expect(zone.total).toBeGreaterThan(normal.total);
 		});
 	});
 
