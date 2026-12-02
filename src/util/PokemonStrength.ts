@@ -1470,6 +1470,7 @@ export function getBerryBurstTeam(
  * @param bonus Berry burst effect bonus.
  * @param skillLevel The skill level to use, overriding the default if necessary.
  * @param skillName The skill name, overriding the default if necessary.
+ * @param berryZoneRate Berry Zone rate by berry type (defaults to `param.berryZone`).
  * @returns An object containing:
  *   - `total`: Total Berry Burst strength from all team members.
  *   - `members`: Breakdown of each member’s contribution with:
@@ -1486,6 +1487,7 @@ export function calculateBerryBurstStrength(
 	bonus: number,
 	skillLevel?: number,
 	skillName?: MainSkillName,
+	berryZoneRate: Partial<Record<PokemonType, number>> = param.berryZone,
 ): {
 	total: number;
 	members: { total: number; perBerry: number; count: number }[];
@@ -1553,6 +1555,8 @@ export function calculateBerryBurstStrength(
 			levels[i],
 			param.fieldBonus,
 			calcBerryStrengthBonus(types[i], param),
+			false,
+			berryZoneRate[types[i]] ?? 0,
 		);
 		const count = i === 0 ? myBerryCount : othersBerryCount;
 		const total = perBerry * count;
