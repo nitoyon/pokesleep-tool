@@ -358,7 +358,7 @@ function getSkillUnit(skill: MainSkillName, t: typeof i18next.t): string {
 		skill === "Charge Strength S (Random)" ||
 		skill === "Charge Strength S (Stockpile)"
 	) {
-		return t("expected value", { value: "" });
+		return t("expected value", { value: t("strength2") });
 	}
 	if (skill.startsWith("Charge Strength S")) {
 		return t("expected value", { value: t("strength2") });
@@ -370,7 +370,7 @@ function getSkillUnit(skill: MainSkillName, t: typeof i18next.t): string {
 		return t("dream shard");
 	}
 	if (skill === "Dream Shard Magnet S (Random)") {
-		return t("expected value", { value: "" });
+		return t("expected value", { value: t("dream shard") });
 	}
 	if (skill.startsWith("Energy for Everyone S")) {
 		return t("e4e per pokemon");
@@ -401,10 +401,10 @@ function getSkillUnit2(
 		skill === "Charge Strength S (Random)" ||
 		skill === "Charge Strength S (Stockpile)"
 	) {
-		return t("range value", { value: "" });
+		return t("range value", { value: t("strength2") });
 	}
 	if (skill === "Dream Shard Magnet S (Random)") {
-		return t("range value", { value: "" });
+		return t("range value", { value: t("dream shard") });
 	}
 	if (skill === "Dream Shard Magnet S (Aura Sphere)") {
 		return t("strength2");
