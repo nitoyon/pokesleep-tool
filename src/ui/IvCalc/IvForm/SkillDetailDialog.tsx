@@ -334,106 +334,15 @@ function getSkillContent(
 }
 
 function getSkillUnit(skill: MainSkillName, t: typeof i18next.t): string {
-	if (
-		skill.startsWith("Ingredient Magnet S") ||
-		skill.startsWith("Ingredient Draw S") ||
-		skill.startsWith("Cooking Assist S")
-	) {
-		return t("ing count");
-	}
-	if (
-		skill.startsWith("Charge Energy S") ||
-		skill.startsWith("Energizing Cheer S")
-	) {
-		return t("nature effect.Energy recovery");
-	}
-	if (
-		skill === "Charge Strength S" ||
-		skill.startsWith("Charge Strength M") ||
-		skill === "Berry Zone (Psystrike)"
-	) {
-		return t("strength2");
-	}
-	if (
-		skill === "Charge Strength S (Random)" ||
-		skill === "Charge Strength S (Stockpile)"
-	) {
-		return t("expected value", { value: t("strength2") });
-	}
-	if (skill.startsWith("Charge Strength S")) {
-		return t("expected value", { value: t("strength2") });
-	}
-	if (
-		skill === "Dream Shard Magnet S" ||
-		skill === "Dream Shard Magnet S (Aura Sphere)"
-	) {
-		return t("dream shard");
-	}
-	if (skill === "Dream Shard Magnet S (Random)") {
-		return t("expected value", { value: t("dream shard") });
-	}
-	if (skill.startsWith("Energy for Everyone S")) {
-		return t("e4e per pokemon");
-	}
-	if (skill === "Extra Helpful S" || skill === "Helper Boost") {
-		return t("help count");
-	}
-	if (skill.startsWith("Cooking Power-Up S")) {
-		return t("pot size power up");
-	}
-	if (skill === "Cooking Advance S (Mystical Fire)") {
-		return t("pot size");
-	}
-	if (skill === "Tasty Chance S") {
-		return t("tasty chance increase");
-	}
-	if (skill.startsWith("Berry Burst")) {
-		return t("total");
-	}
-	return t("unknown");
+	return t(`skills.${skill}.unit`, { defaultValue: t("unknown") });
 }
 
 function getSkillUnit2(
 	skill: MainSkillName,
 	t: typeof i18next.t,
 ): string | undefined {
-	if (
-		skill === "Charge Strength S (Random)" ||
-		skill === "Charge Strength S (Stockpile)"
-	) {
-		return t("range value", { value: t("strength2") });
-	}
-	if (skill === "Dream Shard Magnet S (Random)") {
-		return t("range value", { value: t("dream shard") });
-	}
-	if (skill === "Dream Shard Magnet S (Aura Sphere)") {
-		return t("strength2");
-	}
-	if (skill === "Ingredient Draw S (Super Luck)") {
-		return t("dream shard");
-	}
-	if (skill === "Ingredient Magnet S (Plus)") {
-		return t("additional ingredients");
-	}
-	if (skill === "Energizing Cheer S (Heal Pulse)") {
-		return t("help count per pokemon");
-	}
-	if (skill === "Versatile") {
-		return t("candy");
-	}
-	if (skill === "Cooking Power-Up S (Minus)") {
-		return t("nature effect.Energy recovery");
-	}
-	if (
-		skill === "Cooking Assist S (Bulk Up)" ||
-		skill === "Cooking Advance S (Mystical Fire)"
-	) {
-		return t("tasty chance increase");
-	}
-	if (skill === "Berry Zone (Psystrike)") {
-		return t("skills.Berry Zone.name");
-	}
-	return undefined;
+	const unit = t(`skills.${skill}.unit2`, { defaultValue: "" });
+	return unit === "" ? undefined : unit;
 }
 
 function getSkillValueText(
