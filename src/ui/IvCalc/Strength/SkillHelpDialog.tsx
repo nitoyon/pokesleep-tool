@@ -275,8 +275,7 @@ const SkillHelpDialog = React.memo(
 							</>
 						)}
 					</article>
-					{(result.skillValue2 !== 0 ||
-						iv.pokemon.skill === "Cooking Advance S (Mystical Fire)") && (
+					{result.skillValue2 !== 0 && (
 						<>
 							<header className="second-skill" style={{ marginTop: "1.2rem" }}>
 								<article>
