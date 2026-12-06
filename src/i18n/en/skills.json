@@ -115,7 +115,7 @@
 			"strength": "$t(skills.Energizing Cheer S.strength) The extra effect: $t(skills.Extra Helpful S.strength)",
 			"desc": "Restores the Energy to two random Pokémon on your team instantly gets you the usual help from those Pokémon. If Latios is on your team, the number of completed helps increases.",
 			"detail": "$t(skills.Energizing Cheer S.detail)",
-			"unit": "$t(nature effect.Energy recovery)",
+			"unit": "$t(e4e per pokemon)",
 			"unit2": "$t(help count per pokemon)"
 		},
 		"Metronome": {
@@ -136,7 +136,8 @@
 			"strength": "$t(skills.Energy for Everyone S.strength)",
 			"desc": "Restores the Energy to each helper Pokémon on your team and gets Berries the Pokémon on your team (including itself) collect.",
 			"detail": "$t(skills.Energy for Everyone S.detail) The more different Psychic type Pokémon on the team, the more Berries are obtained.",
-			"unit": "$t(e4e per pokemon)"
+			"unit": "$t(e4e per pokemon)",
+			"unit2": "$t(berry strength per berry burst)"
 		},
 		"Energy for Everyone S (Berry Juice)": {
 			"name": "Berry Juice (Energy for Everyone S)",
@@ -179,21 +180,21 @@
 			"strength": "$t(other member calculation)",
 			"desc": "Instantly gets you the usual help from all Pokémon on your team. The effect increases the more different Pokémon of the same type are on your team.",
 			"detail": "Helper Pokémon can hold up to 999 Berries/ingredients, exceeding the carry limit.",
-			"unit": "$t(help count)"
+			"unit": "$t(help count per pokemon)"
 		},
 		"Berry Burst": {
 			"name": "Berry Burst",
 			"strength": "",
 			"desc": "Gets Berries plus each of the Berries other Pokémon on your team collect.",
 			"detail": "Regardless of the number of Berries per normal help, a fixed number of Berries per skill level is obtained.",
-			"unit": "$t(total)"
+			"unit": "$t(berry strength per berry burst)"
 		},
 		"Berry Burst (Disguise)": {
 			"name": "Disguise (Berry Burst)",
 			"strength": "The great success rate is based on RaenonX's data (18.5%).",
 			"desc": "$t(skills.Berry Burst.desc) On a great success, obtains 3× the amount.",
 			"detail": "$t(skills.Berry Burst.detail) After a great success, cannot great success again until the next research. Great success rate is 18.5% (RaenonX data).",
-			"unit": "$t(total)"
+			"unit": "$t(berry strength per berry burst)"
 		},
 		"Skill Copy": {
 			"name": "Skill Copy",
@@ -252,14 +253,15 @@
 			"name": "Versatile",
 			"strength": "The skill% and the chance of getting extra Candy (30%) use aggregated results from RaenonX.",
 			"desc": "Additionally, get Candy for 1 Pokémon on your team. From skill level 6 onward, there is a chance to get extra Candy.",
-			"detail": "The chance is said to be 30% (per RaenonX)."
+			"detail": "The chance is said to be 30% (per RaenonX).",
+			"unit2": "$t(candy)"
 		},
 		"Berry Burst (Draco Meteor)": {
 			"name": "Draco Meteor (Berry Burst)",
 			"strength": "",
 			"desc": "Gets Berries Pokémon on your team (including itself) collect. The more different species of Dragon-type Pokémon on your team, the more Berries it gets. If Latias is on your team, the number of Berries this Pokémon gets increases.",
 			"detail": "",
-			"unit": "$t(total)"
+			"unit": "$t(berry strength per berry burst)"
 		},
 		"Berry Zone": {
 			"name": "Berry Zone",
@@ -271,7 +273,7 @@
 			"desc": "Snorlax gains Strength, and a Berry Zone is created at that site.",
 			"detail": "While a Berry Zone from Psystrike (Berry Zone) is active, the Strength gained from Mago Berries (Psychic) is increased.",
 			"unit": "$t(strength2)",
-			"unit2": "$t(skills.Berry Zone.name)"
+			"unit2": "$t(berry zone increase rate)"
 		},
 		"Cooking Advance S": {
 			"name": "Cooking Advance S",
@@ -283,7 +285,7 @@
 			"strength": "",
 			"desc": "Gives your cooking pot room for more ingredients next time you cook. Also raises your Extra Tasty rate by a small amount.",
 			"detail": "$t(skills.Tasty Chance S.detail)",
-			"unit": "$t(pot size)",
+			"unit": "$t(pot size power up)",
 			"unit2": "$t(tasty chance increase)"
 		},
 		"unknown": {
