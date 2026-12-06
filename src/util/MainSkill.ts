@@ -353,6 +353,9 @@ export function getSkillSubValue(
 		// Get additional energy restore
 		return [8, 10, 13, 17, 23, 30, 35][skillLevel - 1];
 	}
+	if (skill === "Energizing Cheer S (Nuzzle)") {
+		return skillLevel + 1;
+	}
 	if (skill === "Ingredient Draw S (Super Luck)") {
 		// Amount of Dream Shards (x1)
 		return [500, 720, 1030, 1440, 2000, 2800, 4000][skillLevel - 1];
