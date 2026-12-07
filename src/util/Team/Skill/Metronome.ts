@@ -37,6 +37,7 @@ export const MetronomeCandidates: Readonly<MainSkillName[]> = [
 	"Ingredient Magnet S",
 	"Ingredient Magnet S (Plus)",
 	"Ingredient Magnet S (Present)",
+	"Skillful Help S",
 	"Tasty Chance S",
 ];
 
