@@ -7,6 +7,7 @@ import {
 	createTestSim,
 	testParam,
 } from "../testHelpers";
+import { MetronomeCandidates } from "./Metronome";
 import { createSkill } from "./SkillFactory";
 
 describe("VersatileSkill", () => {
@@ -86,6 +87,29 @@ describe("VersatileSkill", () => {
 		skill.apply(sim.members[0], 0, sim);
 		expect(sim.members[0].progress.skillStrength).toBe(6858);
 		expect(sim.members[0].progress.skillCandy).toBe(4);
+	});
+
+	test.each(
+		MetronomeCandidates,
+	)("activates %s via Metronome at skill level 8 without error", (skillName) => {
+		const mew = createMewProfile("Metronome", { skillLevel: 8 });
+		const profiles = [mew];
+
+		let first = true;
+		const rng = () => {
+			if (first) {
+				first = false;
+				return (
+					MetronomeCandidates.indexOf(skillName) / MetronomeCandidates.length
+				);
+			}
+			return 0;
+		};
+		const skill = createSkill("Versatile", rng);
+		skill.initialize(mew, profiles, testParam({}));
+
+		const sim = createTestSim(profiles);
+		expect(() => skill.apply(sim.members[0], 0, sim)).not.toThrow();
 	});
 });
 

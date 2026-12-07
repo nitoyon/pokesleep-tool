@@ -61,6 +61,30 @@ describe("MetronomeSkill", () => {
 		expect(sim.members[0].progress.skillStrength).toBe(200);
 	});
 
+	test.each(
+		MetronomeCandidates,
+	)("activates %s at skill level 7 without error", (skillName) => {
+		const togekiss = createTestProfile({
+			pokemonName: "Togekiss",
+			skillLevel: 7,
+		});
+		const profiles = [togekiss];
+
+		let first = true;
+		const rng = () => {
+			if (first) {
+				first = false;
+				return pick(MetronomeCandidates.indexOf(skillName));
+			}
+			return 0;
+		};
+		const skill = createSkill("Metronome", rng);
+		skill.initialize(togekiss, profiles, testParam({}));
+
+		const sim = createTestSim(profiles);
+		expect(() => skill.apply(sim.members[0], 0, sim)).not.toThrow();
+	});
+
 	test("plus should get extra ingredients", () => {
 		const togekiss = createTestProfile({
 			pokemonName: "Togekiss",

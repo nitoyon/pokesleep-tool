@@ -1,4 +1,8 @@
-import { getSkillSubValue, type MainSkillName } from "../../MainSkill";
+import {
+	getMaxSkillLevel,
+	getSkillSubValue,
+	type MainSkillName,
+} from "../../MainSkill";
 import type { TeamContext, TeamMember } from "../Types";
 import { BaseSkill } from "./BaseSkill";
 import { addEnergizingCheer } from "./EnergizingCheer";
@@ -17,8 +21,11 @@ export class EnergizingCheerNuzzleSkill extends BaseSkill {
 			this.rng,
 		);
 
-		const { skillLevel } = profile;
 		const skillName = "Energizing Cheer S (Nuzzle)";
+		const skillLevel = Math.min(
+			profile.skillLevel,
+			getMaxSkillLevel(skillName),
+		);
 		addSkillActivationBonus(index, skillName, skillLevel, sim, this.rng);
 	}
 }
