@@ -240,6 +240,12 @@
 			"desc": "次回の料理でなべの容量を増やします。さらに、料理の大成功確率が少し上がります。",
 			"detail": "$t(skills.Tasty Chance S.detail)"
 		},
+		"Skillful Help S": {
+			"name": "おてつだいカバーS",
+			"strength": "$t(skills.Extra Helpful S.strength)",
+			"desc": "$t(skills.Extra Helpful S.desc)運がよければ、そのポケモンがメインスキル発動可能ボーナスを得ます。",
+			"detail": "自分を含めて対象がランダムに選ばれます。$t(expert mode)や$t(event bonus)によるきのみ・食材の数の変化の影響は受けません。"
+		},
 		"unknown": {
 			"name": "(不明)",
 			"strength": "メインスキルはまだ判明していません。"

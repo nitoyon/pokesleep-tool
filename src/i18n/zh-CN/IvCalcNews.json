@@ -1,6 +1,10 @@
 {
 	"IvCalc": {
 		"news": {
+			"add growlithe hisui": {
+				"headline": "新增了$t(pokemons.Growlithe (Hisui))和$t(pokemons.Arcanine (Hisui))的数据。",
+				"detail": "$t(rp collection)"
+			},
 			"add cottonee": {
 				"headline": "新增了$t(pokemons.Cottonee)和$t(pokemons.Whimsicott)的数据。",
 				"detail": "$t(rp collection)"

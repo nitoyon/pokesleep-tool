@@ -815,6 +815,16 @@ class PokemonStrength {
 					skillValuePerTrigger2: 0,
 				};
 
+			case "Skillful Help S":
+				return {
+					skillValue,
+					skillStrength: skillValue * computeStrengthPerHelp(),
+					skillValuePerTrigger,
+					skillValue2: 0,
+					skillStrength2: 0,
+					skillValuePerTrigger2: 0,
+				};
+
 			case "Helper Boost":
 				return {
 					skillValue,
