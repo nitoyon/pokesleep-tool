@@ -47,6 +47,7 @@ export type MainSkillName =
 	| "Berry Zone (Psystrike)"
 	| "Cooking Advance S"
 	| "Cooking Advance S (Mystical Fire)"
+	| "Skillful Help S"
 	| "unknown";
 
 export const MainSkillNames: Readonly<MainSkillName[]> = [
@@ -68,6 +69,7 @@ export const MainSkillNames: Readonly<MainSkillName[]> = [
 	"Berry Zone",
 	"Cooking Assist S",
 	"Cooking Advance S",
+	"Skillful Help S",
 ];
 
 /** Versatile candidates */
@@ -163,7 +165,8 @@ export function getMaxSkillLevel(skill: MainSkillName): 6 | 7 | 8 {
 		skill === "Cooking Assist S" ||
 		skill === "Cooking Assist S (Bulk Up)" ||
 		skill === "Cooking Advance S" ||
-		skill === "Cooking Advance S (Mystical Fire)"
+		skill === "Cooking Advance S (Mystical Fire)" ||
+		skill === "Skillful Help S"
 	) {
 		return 7;
 	}
@@ -299,6 +302,9 @@ export function getSkillValue(
 	) {
 		return [5, 6, 8, 11, 13, 16, 18][skillLevel - 1];
 	}
+	if (skill === "Skillful Help S") {
+		return [3, 3, 4, 4, 5, 6, 7][skillLevel - 1];
+	}
 
 	// Return 0 for 'Metronome' or 'Skill Copy' since
 	// their value depends on the copied skill.
@@ -375,6 +381,9 @@ export function getSkillSubValue(
 	}
 	if (skill === "Berry Zone (Psystrike)") {
 		return [0.6, 0.8, 1, 1.2, 1.6, 2][skillLevel - 1];
+	}
+	if (skill === "Skillful Help S") {
+		return [1, 2, 2, 3, 4, 5, 6][skillLevel - 1];
 	}
 	throw new Error(`This skill doesn’t have a sub-value: ${skill}`);
 }

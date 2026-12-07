@@ -18,6 +18,7 @@ describe("MainSkill", () => {
 			expect(getMaxSkillLevel("Cooking Power-Up S")).toBe(7);
 			expect(getMaxSkillLevel("Metronome")).toBe(7);
 			expect(getMaxSkillLevel("Cooking Assist S (Bulk Up)")).toBe(7);
+			expect(getMaxSkillLevel("Extra Helpful S")).toBe(7);
 		});
 
 		test("returns 6 for most skills", () => {

@@ -306,6 +306,7 @@ function fixName(name: string): string {
 	return name
 		.replace(" (Alolan Form)", " (Alola)")
 		.replace(" (Paldean Form)", " (Paldea)")
+		.replace(" (Hisuian Form)", " (Hisui)")
 		.replace(" (Amped Form)", " (Amped)")
 		.replace(" (Low Key Form)", " (Low Key)");
 }

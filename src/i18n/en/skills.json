@@ -288,6 +288,13 @@
 			"unit": "$t(pot size power up)",
 			"unit2": "$t(tasty chance increase)"
 		},
+		"Skillful Help S": {
+			"name": "Skillful Help S",
+			"strength": "$t(skills.Extra Helpful S.strength)",
+			"desc": "$t(skills.Extra Helpful S.desc) If you are lucky, that Pokémon will also gain a main skill activation bonus.",
+			"detail": "The target is chosen randomly, including itself. Not affected by berry/ingredient count changes from $t(expert mode) or $t(event bonus).",
+			"unit": "$t(help count)"
+		},
 		"unknown": {
 			"name": "(Unknown)",
 			"strength": "The main skill has not been determined yet."

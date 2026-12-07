@@ -1434,16 +1434,16 @@
 		"exp": 600,
 		"type": "rock",
 		"specialty": "Skills",
-		"skill": "unknown",
+		"skill": "Skillful Help S",
 		"fp": 5,
-		"frequency": 0,
-		"ingRate": 0,
-		"skillRate": 0,
+		"frequency": 4400,
+		"ingRate": 14.1,
+		"skillRate": 4.9,
 		"ancestor": 58,
 		"evolutionCount": 0,
 		"evolutionLeft": 1,
 		"isFullyEvolved": false,
-		"carryLimit": 0,
+		"carryLimit": 9,
 		"ing1": {
 			"name": "herb",
 			"c1": 1,
@@ -1451,13 +1451,13 @@
 			"c3": 4
 		},
 		"ing2": {
-			"name": "sausage",
-			"c2": 3,
-			"c3": 5
+			"name": "mushroom",
+			"c2": 2,
+			"c3": 3
 		},
 		"ing3": {
-			"name": "milk",
-			"c3": 5
+			"name": "ginger",
+			"c3": 4
 		},
 		"form": "Hisui"
 	},
@@ -1503,16 +1503,16 @@
 		"exp": 600,
 		"type": "rock",
 		"specialty": "Skills",
-		"skill": "unknown",
+		"skill": "Skillful Help S",
 		"fp": 20,
-		"frequency": 0,
-		"ingRate": 0,
-		"skillRate": 0,
+		"frequency": 2600,
+		"ingRate": 13.9,
+		"skillRate": 5.1,
 		"ancestor": 58,
 		"evolutionCount": 1,
 		"evolutionLeft": 0,
 		"isFullyEvolved": true,
-		"carryLimit": 0,
+		"carryLimit": 17,
 		"ing1": {
 			"name": "herb",
 			"c1": 1,
@@ -1520,13 +1520,13 @@
 			"c3": 4
 		},
 		"ing2": {
-			"name": "sausage",
-			"c2": 3,
-			"c3": 5
+			"name": "mushroom",
+			"c2": 2,
+			"c3": 3
 		},
 		"ing3": {
-			"name": "milk",
-			"c3": 5
+			"name": "ginger",
+			"c3": 4
 		},
 		"form": "Hisui"
 	},

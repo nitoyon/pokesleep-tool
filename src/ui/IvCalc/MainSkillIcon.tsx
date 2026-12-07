@@ -106,6 +106,7 @@ const MainSkillIcon = React.memo(
 					return <LocalFireDepartmentIcon sx={{ color: "#ff944b" }} />;
 				}
 			case "Extra Helpful S":
+			case "Skillful Help S":
 				return <SearchIcon sx={{ color: "#66cc66" }} fontSize="small" />;
 			case "Helper Boost":
 				return (

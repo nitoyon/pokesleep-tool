@@ -33,6 +33,7 @@ import { IngredientMagnetPlusSkill } from "./IngredientMagnetPlus";
 import { IngredientMagnetPresentSkill } from "./IngredientMagnetPresent";
 import { MetronomeSkill } from "./Metronome";
 import { SkillCopySkill } from "./SkillCopy";
+import { SkillfulHelpSkill } from "./SkillfulHelp";
 import { TastyChanceSkill } from "./TastyChance";
 import { VersatileSkill } from "./Versatile";
 
@@ -105,5 +106,6 @@ const skillMap: Record<MainSkillName, () => BaseSkill> = {
 	"Berry Zone (Psystrike)": () => new BerryZonePsystrike(),
 	"Cooking Advance S": () => noopSkill,
 	"Cooking Advance S (Mystical Fire)": () => new CookingAdvanceMysticalFire(),
+	"Skillful Help S": () => new SkillfulHelpSkill(),
 	unknown: () => noopSkill,
 };

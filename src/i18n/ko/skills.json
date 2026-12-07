@@ -240,6 +240,12 @@
 			"desc": "다음 요리에서 냄비의 용량을 늘립니다. 그리고 요리의 대성공 확률이 조금 상승합니다.",
 			"detail": "$t(skills.Tasty Chance S.detail)"
 		},
+		"Skillful Help S": {
+			"name": "도우미 커버S",
+			"strength": "$t(skills.Extra Helpful S.strength)",
+			"desc": "$t(skills.Extra Helpful S.desc) 운이 좋으면 해당 포켓몬이 메인 스킬 발동 가능 보너스를 받을 수 있습니다.",
+			"detail": "자신을 포함하여 대상이 무작위로 선택됩니다. $t(expert mode)나 $t(event bonus)에 의한 나무열매·식재료 수 변화의 영향을 받지 않습니다."
+		},
 		"unknown": {
 			"name": "(알 수 없음)",
 			"strength": "메인 스킬은 아직 확정되지 않았습니다."
