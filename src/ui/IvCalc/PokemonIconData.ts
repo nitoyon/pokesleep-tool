@@ -213,7 +213,7 @@ const pokemonRectData: { [id: string]: IconData } = {
 			{ x: 0.72, y: 0.48, w: 0.15, h: 0.15, r: 0.1, color: 3 },
 		],
 		normalPallet: ["#3d3532", "#ffe14f", "#cd5f59", "#fefcf3"],
-		shinyPallet: ["#646566", "#f1d46d", "#fa5a56", "#fefefa"],
+		shinyPallet: ["#646566", "#f1d46d", "#cd5f59", "#fefefa"],
 	},
 	// Pikachu (Captain)
 	"45081": {
@@ -1981,6 +1981,18 @@ const pokemonRectData: { [id: string]: IconData } = {
 		normalPallet: ["#7ab9d5", "#57646b"],
 		shinyPallet: ["#fefe8e", "#5e7e8e"],
 	},
+	// Riolu (Holiday)
+	"8639": {
+		rects: [
+			{ x: 0, y: 0, w: 1, h: 1, color: 0 },
+			{ x: 0, y: 0.3, w: 1, h: 0.3, color: 1 },
+			{ x: 0.65, y: 0.6, w: 0.3, h: 0.3, r: 0.15, color: 2 },
+			{ x: 0.59, y: 0.8, w: 0.42, h: 0.1, r: 0.05, color: 3 },
+			{ x: 0.72, y: 0.48, w: 0.15, h: 0.15, r: 0.1, color: 3 },
+		],
+		normalPallet: ["#7ab9d5", "#57646b", "#cd5f59", "#fefcf3"],
+		shinyPallet: ["#fefe8e", "#5e7e8e", "#cd5f59", "#fefcf3"],
+	},
 	// Lucario
 	"448": {
 		rects: [
@@ -2692,6 +2704,26 @@ const pokemonRectData: { [id: string]: IconData } = {
 		],
 		normalPallet: ["#8566b2", "#ade9fc", "#ad8bde", "#d4faf9"],
 		shinyPallet: ["#ba4a8a", "#92f6fe", "#b286fa", "#92f6fe"],
+	},
+	// Snom
+	"872": {
+		rects: [
+			{ x: 0, y: 0, w: 1, h: 1, color: 0 },
+			{ x: 0, y: 0.3, w: 0.8, h: 0.9, r: 0.35, color: 1 },
+		],
+		normalPallet: ["#dbe7fd", "#f4f5f6"],
+		shinyPallet: ["#dbe7fd", "#eff6df"],
+	},
+	// Frosmoth
+	"873": {
+		rects: [
+			{ x: 0, y: 0, w: 1, h: 1, color: 0 },
+			{ x: 0, y: 0.1, w: 1, h: 0.9, color: 1 },
+			{ x: 0.2, y: 0.1, w: 0.6, h: 0.65, r: 0.5, color: 0 },
+			{ x: 0.15, y: -0.1, w: 0.7, h: 0.6, r: 0.5, color: 0 },
+		],
+		normalPallet: ["#fdfaf9", "#d8e4ed"],
+		shinyPallet: ["#fdfaf9", "#d2e1d6"],
 	},
 	// Sprigatito
 	"906": {
