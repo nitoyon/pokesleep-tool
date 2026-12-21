@@ -6340,19 +6340,19 @@
 		"sleepType": "slumbering",
 		"exp": 600,
 		"type": "fighting",
-		"specialty": "unknown",
-		"skill": "unknown",
+		"specialty": "Skills",
+		"skill": "Skillful Help S",
 		"fp": 5,
-		"frequency": 0,
-		"ingRate": 0,
-		"skillRate": 0,
+		"frequency": 2900,
+		"ingRate": 25.8,
+		"skillRate": 4.5,
 		"ancestor": null,
 		"evolutionCount": -1,
 		"evolutionLeft": 0,
 		"isFullyEvolved": true,
 		"carryLimit": 0,
 		"ing1": {
-			"name": "oil",
+			"name": "nuts",
 			"c1": 1,
 			"c2": 2,
 			"c3": 4
@@ -6360,7 +6360,7 @@
 		"ing2": {
 			"name": "potato",
 			"c2": 2,
-			"c3": 4
+			"c3": 3
 		},
 		"ing3": {
 			"name": "egg",
@@ -8185,31 +8185,31 @@
 		"sleepType": "dozing",
 		"exp": 600,
 		"type": "ice",
-		"specialty": "unknown",
-		"skill": "unknown",
+		"specialty": "Skills",
+		"skill": "Energy for Everyone S",
 		"fp": 5,
-		"frequency": 0,
-		"ingRate": 0,
-		"skillRate": 0,
+		"frequency": 5800,
+		"ingRate": 15.4,
+		"skillRate": 4.6,
 		"ancestor": 872,
 		"evolutionCount": 0,
 		"evolutionLeft": 1,
 		"isFullyEvolved": false,
-		"carryLimit": 0,
+		"carryLimit": 8,
 		"ing1": {
-			"name": "unknown1",
+			"name": "coffee",
 			"c1": 1,
 			"c2": 2,
 			"c3": 4
 		},
 		"ing2": {
-			"name": "unknown2",
-			"c2": 0,
-			"c3": 0
+			"name": "nuts",
+			"c2": 3,
+			"c3": 5
 		},
 		"ing3": {
-			"name": "unknown3",
-			"c3": 0
+			"name": "honey",
+			"c3": 5
 		}
 	},
 	{
@@ -8219,31 +8219,31 @@
 		"sleepType": "dozing",
 		"exp": 600,
 		"type": "ice",
-		"specialty": "unknown",
-		"skill": "unknown",
+		"specialty": "Skills",
+		"skill": "Energy for Everyone S",
 		"fp": 20,
-		"frequency": 0,
-		"ingRate": 0,
-		"skillRate": 0,
+		"frequency": 3100,
+		"ingRate": 17.6,
+		"skillRate": 5.1,
 		"ancestor": 872,
 		"evolutionCount": 1,
 		"evolutionLeft": 0,
 		"isFullyEvolved": true,
-		"carryLimit": 0,
+		"carryLimit": 16,
 		"ing1": {
-			"name": "unknown1",
+			"name": "coffee",
 			"c1": 1,
 			"c2": 2,
 			"c3": 4
 		},
 		"ing2": {
-			"name": "unknown2",
-			"c2": 0,
-			"c3": 0
+			"name": "nuts",
+			"c2": 3,
+			"c3": 5
 		},
 		"ing3": {
-			"name": "unknown3",
-			"c3": 0
+			"name": "honey",
+			"c3": 5
 		}
 	},
 	{
