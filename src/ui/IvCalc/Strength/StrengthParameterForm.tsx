@@ -15,7 +15,6 @@ import { styled } from "@mui/system";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import type { PokemonBoxItem } from "../../../util/Box/PokemonBox";
-import { whistlePeriod } from "../../../util/Energy";
 import {
 	createStrengthParameter,
 	type StrengthParameter,
@@ -132,7 +131,7 @@ const StrengthSettingForm = React.memo(
 			setInitializeConfirmOpen(false);
 		}, []);
 
-		const isNotWhistle = value.period !== whistlePeriod;
+		const isPeriodPositive = value.period > 0;
 		return (
 			<StyledSettingForm>
 				<section>
@@ -178,7 +177,7 @@ const StrengthSettingForm = React.memo(
 					dispatch={dispatch}
 					items={items}
 				/>
-				<Collapse in={isNotWhistle}>
+				<Collapse in={isPeriodPositive}>
 					<TapFrequencyControlGroup
 						value={value}
 						onChange={onChange}
