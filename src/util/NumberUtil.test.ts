@@ -32,6 +32,13 @@ describe("round1", () => {
 	test("12345678.35", () => {
 		expect(round1(12345678.35)).toBe("12,345,678.4");
 	});
+	test("Inf", () => {
+		expect(round1(Infinity)).toBe("Inf");
+		expect(round1(-Infinity)).toBe("Inf");
+	});
+	test("NaN", () => {
+		expect(round1(NaN)).toBe("NaN");
+	});
 });
 
 describe("round2", () => {
@@ -62,6 +69,13 @@ describe("round2", () => {
 	test("12345678.355", () => {
 		expect(round2(12345678.355)).toBe("12,345,678.36");
 	});
+	test("Inf", () => {
+		expect(round1(Infinity)).toBe("Inf");
+		expect(round1(-Infinity)).toBe("Inf");
+	});
+	test("NaN", () => {
+		expect(round1(NaN)).toBe("NaN");
+	});
 });
 
 describe("formatWithComma", () => {
@@ -70,6 +84,13 @@ describe("formatWithComma", () => {
 	});
 	test("12345678", () => {
 		expect(formatWithComma(12345678)).toBe("12,345,678");
+	});
+	test("Inf", () => {
+		expect(round1(Infinity)).toBe("Inf");
+		expect(round1(-Infinity)).toBe("Inf");
+	});
+	test("NaN", () => {
+		expect(round1(NaN)).toBe("NaN");
 	});
 });
 

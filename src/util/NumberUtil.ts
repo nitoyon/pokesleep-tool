@@ -1,6 +1,12 @@
 import type i18next from "i18next";
 
 export function round1(n: number) {
+	if (Number.isNaN(n)) {
+		return "NaN";
+	}
+	if (!Number.isFinite(n)) {
+		return "Inf";
+	}
 	const isNegative = n < 0;
 	n = Math.round(Math.abs(n) * 10);
 	const sign = isNegative && n !== 0 ? "-" : "";
@@ -10,6 +16,12 @@ export function round1(n: number) {
 }
 
 export function round2(n: number) {
+	if (Number.isNaN(n)) {
+		return "NaN";
+	}
+	if (!Number.isFinite(n)) {
+		return "Inf";
+	}
 	const isNegative = n < 0;
 	n = Math.round(Math.abs(n) * 100);
 	const sign = isNegative && n !== 0 ? "-" : "";
@@ -19,6 +31,12 @@ export function round2(n: number) {
 }
 
 export function round3(n: number) {
+	if (Number.isNaN(n)) {
+		return "NaN";
+	}
+	if (!Number.isFinite(n)) {
+		return "Inf";
+	}
 	const isNegative = n < 0;
 	n = Math.round(Math.abs(n) * 1000);
 	const sign = isNegative && n !== 0 ? "-" : "";
@@ -28,6 +46,12 @@ export function round3(n: number) {
 }
 
 export function formatWithComma(n: number): string {
+	if (Number.isNaN(n)) {
+		return "NaN";
+	}
+	if (!Number.isFinite(n)) {
+		return "Inf";
+	}
 	if (!Number.isInteger(n)) {
 		if (n < 1) {
 			return n.toFixed(2);
