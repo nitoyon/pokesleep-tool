@@ -1,6 +1,10 @@
 {
 	"IvCalc": {
 		"news": {
+			"add snom": {
+				"headline": "Added data for $t(pokemons.Snom), $t(pokemons.Frosmoth), and $t(pokemons.Riolu (Holiday)).",
+				"detail": "$t(rp collection)"
+			},
 			"add growlithe hisui": {
 				"headline": "Added data for $t(pokemons.Growlithe (Hisui)) and $t(pokemons.Arcanine (Hisui)).",
 				"detail": "$t(rp collection)"
