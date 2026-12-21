@@ -6350,7 +6350,7 @@
 		"evolutionCount": -1,
 		"evolutionLeft": 0,
 		"isFullyEvolved": true,
-		"carryLimit": 0,
+		"carryLimit": 18,
 		"ing1": {
 			"name": "nuts",
 			"c1": 1,
