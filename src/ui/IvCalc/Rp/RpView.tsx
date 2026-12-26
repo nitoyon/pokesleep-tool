@@ -62,9 +62,7 @@ const RpView = React.memo(
 
 		// calculate using default config (note that we copy `mew` config
 		// because RateNotFixedDialog is shown in RpView for Mew)
-		const strengthParameter: StrengthParameter = createStrengthParameter({
-			helpBonusCount: pokemonIv.hasHelpingBonusInActiveSubSkills ? 1 : 0,
-		});
+		const strengthParameter: StrengthParameter = createStrengthParameter({});
 		const strength = new PokemonStrength(
 			pokemonIv,
 			strengthParameter,
