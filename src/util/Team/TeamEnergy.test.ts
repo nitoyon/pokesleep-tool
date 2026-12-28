@@ -1,5 +1,7 @@
 import {
 	addEnergy,
+	addEnergyTo,
+	addEnergyToAll,
 	addPendingEnergy,
 	getEnergy,
 	getEnergyByState,
@@ -61,5 +63,31 @@ describe("TeamEnergy isEnergyAlwaysFull", () => {
 
 		addPendingEnergy(sim, 0, 10);
 		expect(sim.members[0].progress.pendingEnergy).toBe(10);
+	});
+});
+
+describe("energyRecoveryFactor", () => {
+	function createSim() {
+		return createTestSim([
+			createTestProfile({ index: 0, energyRecoveryFactor: 1.2 }),
+			createTestProfile({ index: 1, energyRecoveryFactor: 0.88 }),
+			createTestProfile({ index: 2, energyRecoveryFactor: 1 }),
+		]);
+	}
+
+	test("addEnergyTo applies the member's factor", () => {
+		const sim = createSim();
+		addEnergyTo(0, 18, sim);
+		addEnergyTo(1, 18, sim);
+		expect(sim.members[0].progress.pendingEnergy).toBeCloseTo(21.6);
+		expect(sim.members[1].progress.pendingEnergy).toBeCloseTo(15.84);
+	});
+
+	test("addEnergyToAll applies each member's factor", () => {
+		const sim = createSim();
+		addEnergyToAll(18, sim);
+		expect(sim.members[0].progress.pendingEnergy).toBeCloseTo(21.6);
+		expect(sim.members[1].progress.pendingEnergy).toBeCloseTo(15.84);
+		expect(sim.members[2].progress.pendingEnergy).toBeCloseTo(18);
 	});
 });

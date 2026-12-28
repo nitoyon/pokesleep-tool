@@ -38,19 +38,22 @@ export function addEnergizingCheer(
 		const candidates = energies.filter((e) => e.energy === minEnergy);
 		const index =
 			candidates[Math.floor((_rand / border) * candidates.length)].index;
-		const energy = diff * sim.members[index].profile.energyRecoveryFactor;
 
+		const energy = diff * sim.members[index].profile.energyRecoveryFactor;
 		member.progress.skillEnergizingCheer += energy;
-		addEnergyTo(index, energy, sim);
+
+		addEnergyTo(index, diff, sim);
 		return index;
 	} else {
 		// 35% chance to select target from all members
 		const index =
 			energies[Math.floor(((_rand - border) / (1 - border)) * energies.length)]
 				.index;
+
 		const energy = diff * sim.members[index].profile.energyRecoveryFactor;
 		member.progress.skillEnergizingCheer += energy;
-		addEnergyTo(index, energy, sim);
+
+		addEnergyTo(index, diff, sim);
 		return index;
 	}
 }

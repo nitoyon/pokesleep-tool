@@ -130,7 +130,7 @@ export function addEnergyTo(i: number, diff: number, sim: TeamContext): void {
  */
 export function addEnergyToAll(diff: number, sim: TeamContext): void {
 	for (let i = 0; i < sim.members.length; i++) {
-		addEnergyTo(i, diff * sim.members[i].profile.energyRecoveryFactor, sim);
+		addEnergyTo(i, diff, sim);
 	}
 }
 

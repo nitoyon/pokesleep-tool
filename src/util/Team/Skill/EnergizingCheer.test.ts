@@ -59,6 +59,20 @@ describe("addEnergizingCheer", () => {
 		).toBe(target);
 		expect(sim.members[target].progress.pendingEnergy).toBe(12);
 	});
+
+	test.each([
+		[0, 1.2],
+		[0.99, 0.88],
+	])("rand = %d applies the target's energyRecoveryFactor %d", (r, factor) => {
+		const sim = createTestSim([
+			createTestMember({ index: 0, energyRecoveryFactor: factor }),
+		]);
+		addEnergizingCheer(sim.members[0], 0, 18, sim, createConstRng(r));
+		expect(sim.members[0].progress.pendingEnergy).toBeCloseTo(18 * factor);
+		expect(sim.members[0].progress.skillEnergizingCheer).toBeCloseTo(
+			18 * factor,
+		);
+	});
 });
 
 describe("EnergizingCheerSkill", () => {
