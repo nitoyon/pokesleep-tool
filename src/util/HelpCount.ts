@@ -1052,6 +1052,11 @@ export class HelpCountSimulation {
 	private skillRate: number;
 	/** Whether the Pokémon is Skills or All specialty (enables exact-once/twice split). */
 	private isSkillSpecialty: boolean;
+	/** Cached results of computeN() by skill rate and help count. */
+	private readonly resultCache = new Map<
+		number, // skillRate
+		Map<number, HelpCountSimulationResult>
+	>();
 
 	/**
 	 * Initializes the simulation with carry limit, ingredient index mapping,
@@ -1118,6 +1123,9 @@ export class HelpCountSimulation {
 	/**
 	 * Compute simulation results after `n` help actions.
 	 *
+	 * The result for integer `n` is cached,
+	 * so the returned object must not be modified.
+	 *
 	 * @param n - Number of help actions to simulate.
 	 * @param skillRate - Skill trigger rate per help
 	 *   (defaults to the rate given to the constructor).
@@ -1129,15 +1137,15 @@ export class HelpCountSimulation {
 	): HelpCountSimulationResult {
 		// Handle integer n
 		if (Number.isInteger(n)) {
-			return this.computeN(n, skillRate);
+			return this.computeNCached(n, skillRate);
 		}
 
 		// Handle non-integer n via linear interpolation
 		const nFloor = Math.floor(n);
 		const nCeil = Math.ceil(n);
 		const frac = n - nFloor;
-		const lo = this.computeN(nFloor, skillRate);
-		const hi = this.computeN(nCeil, skillRate);
+		const lo = this.computeNCached(nFloor, skillRate);
+		const hi = this.computeNCached(nCeil, skillRate);
 		const lerp = (a: number, b: number) => a + (b - a) * frac;
 		return {
 			normalHelpCount: lerp(lo.normalHelpCount, hi.normalHelpCount),
@@ -1154,6 +1162,30 @@ export class HelpCountSimulation {
 			skillOnce: lerp(lo.skillOnce, hi.skillOnce),
 			skillTwice: lerp(lo.skillTwice, hi.skillTwice),
 		};
+	}
+
+	/**
+	 * Cached version of computeN().
+	 *
+	 * @param n - Number of help actions to simulate (integer).
+	 * @param skillRate - Skill trigger rate per help.
+	 * @returns Expected sneaky snacking count and expected ingredient counts.
+	 */
+	private computeNCached(
+		n: number,
+		skillRate: number,
+	): HelpCountSimulationResult {
+		let cache = this.resultCache.get(skillRate);
+		if (cache === undefined) {
+			cache = new Map();
+			this.resultCache.set(skillRate, cache);
+		}
+		let result = cache.get(n);
+		if (result === undefined) {
+			result = this.computeN(n, skillRate);
+			cache.set(n, result);
+		}
+		return result;
 	}
 
 	/**
