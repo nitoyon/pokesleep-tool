@@ -1458,6 +1458,27 @@ describe("PokemonStrength", () => {
 			}
 			expect(zone.total).toBeGreaterThan(normal.total);
 		});
+
+		test("Berry Burst (Disguise) great success occurs once per day", () => {
+			const iv = new PokemonIv({ pokemonName: "Mimikyu", level: 25 });
+			const calc = (period: number, skillCount: number) => {
+				const param = createParam({ fieldBonus: 0, period });
+				const strength = new PokemonStrength(iv, param);
+				return strength.getSkillValueAndStrengthImpl(
+					skillCount,
+					param,
+					strength.bonusEffects,
+					"Berry Burst (Disguise)",
+					1,
+					0,
+				).skillStrength;
+			};
+			// Same skill count per day should give 7x strength in a week
+			const day = calc(24, 3);
+			const week = calc(168, 21);
+			expect(day).toBeGreaterThan(0);
+			expect(week).toBeCloseTo(day * 7);
+		});
 	});
 
 	describe("recipe usage", () => {

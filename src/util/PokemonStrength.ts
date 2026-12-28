@@ -849,7 +849,8 @@ class PokemonStrength {
 				const successRate =
 					1 - (1 - disguiseSuccessRate) ** (skillCount / days);
 
-				const strength = ret.total * skillCount + ret.total * successRate * 2;
+				const strength =
+					ret.total * skillCount + ret.total * successRate * 2 * days;
 				return {
 					skillValue: strength,
 					skillStrength: strength,
