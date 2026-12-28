@@ -1165,6 +1165,33 @@ export class HelpCountSimulation {
 	}
 
 	/**
+	 * Compute the expected skill count after `n` help actions.
+	 *
+	 * This returns the same value as
+	 * `compute(n).skillOnce + compute(n).skillTwice * 2`
+	 * without creating the whole result for non-integer `n`.
+	 *
+	 * @param n - Number of help actions to simulate.
+	 * @param skillRate - Skill trigger rate per help.
+	 * @returns Expected skill count.
+	 */
+	computeSkillCount(n: number, skillRate: number): number {
+		if (Number.isInteger(n)) {
+			const result = this.computeNCached(n, skillRate);
+			return result.skillOnce + result.skillTwice * 2;
+		}
+
+		const nFloor = Math.floor(n);
+		const frac = n - nFloor;
+		const lo = this.computeNCached(nFloor, skillRate);
+		const hi = this.computeNCached(Math.ceil(n), skillRate);
+		const lerp = (a: number, b: number) => a + (b - a) * frac;
+		return (
+			lerp(lo.skillOnce, hi.skillOnce) + lerp(lo.skillTwice, hi.skillTwice) * 2
+		);
+	}
+
+	/**
 	 * Cached version of computeN().
 	 *
 	 * @param n - Number of help actions to simulate (integer).
