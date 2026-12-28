@@ -530,31 +530,7 @@ function calculateAwakeHelpCount(
 	}
 
 	// Tap frequency simulation
-	for (const helpCount of helpCounts) {
-		const result = simulation.compute(helpCount, ret.overallSkillRate);
-		ret.total.all += helpCount;
-		ret.total.normal += result.normalHelpCount;
-		ret.total.sneakySnacking += result.sneakySnackingCount;
-		ret.berryCount += result.berryCount;
-		ret.berryNormalHelpCount += result.normalHelpCount * ret.berryRate;
-		ret.berrySneakySnackingCount += result.sneakySnackingCount;
-		ret.eventItemHelpCount += result.eventItemHelpCount;
-		ret.eventItemCount += result.eventItemCount;
-
-		const ingHelpCount = result.normalHelpCount * ret.ingRate;
-		ret.ingHelpCount += ingHelpCount;
-		ret.ingredients.forEach((ingredient, index) => {
-			ingredient.count += result.ingredientCount[index];
-			ingredient.helpCount +=
-				(ingHelpCount / ret.ingSlotCount) * ingredient.slots.length;
-			ingredient.slots.forEach((slot) => {
-				ingredient.overflowCount += result.overflowIngsPerSlot[slot.index];
-			});
-		});
-
-		ret.skillCount += result.skillOnce + result.skillTwice * 2;
-	}
-	ret.berryHelpCount = ret.berryNormalHelpCount + ret.berrySneakySnackingCount;
+	applyPeriodicTap(ret, helpCounts, false, false, simulation);
 }
 
 /**
@@ -620,7 +596,31 @@ function calculateAsleepHelpCount(
 		param.tapFrequencyAwake === NoTap && param.tapFrequencyAsleep === NoTap;
 	const countWakeupSkillCount =
 		param.tapFrequencyAwake !== NoTap && param.tapFrequencyAsleep === NoTap;
-	for (const helpCount of asleepHelpCounts) {
+	applyPeriodicTap(
+		ret,
+		asleepHelpCounts,
+		sneakySnacking,
+		countWakeupSkillCount,
+		simulation,
+	);
+}
+
+/**
+ * Add helps of periodic tap simulation to the HelpCountResult.
+ * @param ret HelpCountResult object.
+ * @param helpCounts Help count for each tap.
+ * @param sneakySnacking Whether skill is not counted.
+ * @param countWakeupSkillCount Whether to store skill probability after wakeup.
+ * @param simulation HelpCountSimulation object.
+ */
+function applyPeriodicTap(
+	ret: HelpCountResult,
+	helpCounts: number[],
+	sneakySnacking: boolean,
+	countWakeupSkillCount: boolean,
+	simulation: HelpCountSimulation,
+) {
+	for (const helpCount of helpCounts) {
 		const result = simulation.compute(helpCount, ret.overallSkillRate);
 		ret.total.all += helpCount;
 		ret.total.normal += result.normalHelpCount;
