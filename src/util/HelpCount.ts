@@ -616,6 +616,10 @@ function calculateAsleepHelpCount(
 	}
 
 	// Tap frequency simulation (Including NoTap)
+	const sneakySnacking =
+		param.tapFrequencyAwake === NoTap && param.tapFrequencyAsleep === NoTap;
+	const countWakeupSkillCount =
+		param.tapFrequencyAwake !== NoTap && param.tapFrequencyAsleep === NoTap;
 	for (const helpCount of asleepHelpCounts) {
 		const result = simulation.compute(helpCount, ret.overallSkillRate);
 		ret.total.all += helpCount;
@@ -638,21 +642,13 @@ function calculateAsleepHelpCount(
 			});
 		});
 
-		// If no tap during the day, don't count skills at night
-		if (
-			param.tapFrequencyAwake === NoTap &&
-			param.tapFrequencyAsleep === NoTap
-		) {
-			continue;
-		}
-
-		// If tap during awake and no tap during sleep,
-		// add skill probability after wake up
-		if (param.tapFrequencyAsleep === NoTap) {
+		if (countWakeupSkillCount) {
 			ret.skillProbabilityAfterWakeup.once = result.skillOnce;
 			ret.skillProbabilityAfterWakeup.twice = result.skillTwice;
 		}
-		ret.skillCount += result.skillOnce + result.skillTwice * 2;
+		if (!sneakySnacking) {
+			ret.skillCount += result.skillOnce + result.skillTwice * 2;
+		}
 	}
 	ret.berryHelpCount = ret.berryNormalHelpCount + ret.berrySneakySnackingCount;
 }
