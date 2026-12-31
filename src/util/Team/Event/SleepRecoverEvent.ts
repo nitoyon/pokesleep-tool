@@ -8,6 +8,10 @@ import { phaseBoundarySec } from "./SleepBoundary";
  * Fires at each sleep/wake boundary for all members simultaneously.
  * All members share the same sleep schedule; sleepRecovery is read per-member
  * from sim.members at apply time.
+ *
+ * A period shorter than a day ends before the wake boundary, so the wake-up is
+ * applied at the end of the period instead. Energy is carried over to the next
+ * iteration, which must start with the energy of a team that has just woken up.
  */
 export class SleepRecoverEvent implements SimulationEvent {
 	constructor(
@@ -16,29 +20,31 @@ export class SleepRecoverEvent implements SimulationEvent {
 		private readonly periodSec: number,
 	) {}
 
-	private get isShorterThanSleepSession(): boolean {
-		return this.periodSec < this.dayLengthSec - this.sleepTimeSec;
+	private get isShorterThanDay(): boolean {
+		return this.periodSec < this.dayLengthSec;
 	}
 
 	next(currentSec: number, sim: TeamContext): number {
-		if (this.isShorterThanSleepSession) {
-			return currentSec < this.periodSec
-				? this.periodSec
-				: Number.POSITIVE_INFINITY;
+		if (this.isShorterThanDay && currentSec >= this.periodSec) {
+			return Number.POSITIVE_INFINITY;
 		}
 
 		const { sleeping } = sim.teamProgress;
-		return phaseBoundarySec(
+		const boundarySec = phaseBoundarySec(
 			currentSec,
 			sleeping,
 			this.sleepTimeSec,
 			this.dayLengthSec,
 		);
+		return this.isShorterThanDay
+			? Math.min(boundarySec, this.periodSec)
+			: boundarySec;
 	}
 
 	apply(sec: number, sim: TeamContext): void {
 		const { teamProgress } = sim;
-		if (!this.isShorterThanSleepSession && !teamProgress.sleeping) {
+		const isPeriodEnd = this.isShorterThanDay && sec === this.periodSec;
+		if (!isPeriodEnd && !teamProgress.sleeping) {
 			// entering sleep
 			teamProgress.sleeping = true;
 		} else {
