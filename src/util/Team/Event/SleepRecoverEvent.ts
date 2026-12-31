@@ -24,9 +24,9 @@ export class SleepRecoverEvent implements SimulationEvent {
 		return this.periodSec < this.dayLengthSec;
 	}
 
-	next(currentSec: number, sim: TeamContext): number {
+	next(currentSec: number, sim: TeamContext): number | null {
 		if (this.isShorterThanDay && currentSec >= this.periodSec) {
-			return Number.POSITIVE_INFINITY;
+			return null;
 		}
 
 		const { sleeping } = sim.teamProgress;
