@@ -87,6 +87,47 @@ describe("runIteration", () => {
 		expect(sim.teamProgress.sleeping).toBe(false);
 	});
 
+	test.each([
+		8, 8.5, 15.5, 16, 23.5,
+	])("grants sleep recovery at period end when period = %d is shorter than a day", (period) => {
+		// sleep score 100: falls asleep at 15.5h, sleeps for 8.5h
+		const member = createTestMember({ sleepRecovery: 100 });
+		const sim = createTestSim(
+			[member],
+			{ period },
+			{ sleepTimeSec: 15.5 * 3600, dayLengthSec: 86400 },
+		);
+
+		runIteration(sim);
+
+		expect(member.progress.energy).toBe(100);
+		expect(member.progress.lastRecoverySec).toBe(period * 3600);
+		expect(sim.teamProgress.sleeping).toBe(false);
+	});
+
+	test("help count increases with the period across the sleep session length", () => {
+		const param = testParam({ sleepScore: 100 });
+		const helpCounts = [7.5, 8, 8.5, 9, 15.5, 16, 23.5, 24].map((period) => {
+			const sim = createTeamContext(
+				false,
+				[createTestProfile({ sleepRecovery: 100 })],
+				{ ...param, period },
+			);
+			let total = 0;
+			// Energy is carried over, so run enough iterations to be steady
+			for (let i = 0; i < 50; i++) {
+				resetTeamContext(sim);
+				runIteration(sim);
+				total += sim.members[0].progress.help.all;
+			}
+			return total;
+		});
+
+		for (let i = 1; i < helpCounts.length; i++) {
+			expect(helpCounts[i]).toBeGreaterThan(helpCounts[i - 1]);
+		}
+	});
+
 	test("repeats the sleep/wake tap pattern across a multi-day period", () => {
 		const member = createTestMember();
 		const sim = createTestSim(
